@@ -1,0 +1,528 @@
+*** BEGIN FILE: public/index.html ***
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIT Nation – Premium Gaming Community</title>
+  <meta name="description" content="Official gaming community platform by NorthStone Pvt. Ltd. Join, chat, stream, and compete in a futuristic, premium UI." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@400;600&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <section id="intro-screen" style="position:fixed; inset:0; z-index:9999; background:#000; display:flex; align-items:center; justify-content:center;">
+    <img src="/intro_placeholder_1784187428320.jpg" alt="Intro" style="width:100%; height:100%; object-fit:cover;">
+  </section>
+  <div class="animated-bg"></div>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon">N</div>
+        <div class="logo-text"><span>N</span>IT Nation</div>
+      </a>
+      <nav>
+        <ul class="navbar-nav">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="games.html" class="nav-link">Games</a></li>
+          <li><a href="gpl.html" class="nav-link">GPL</a></li>
+          <li><a href="community.html" class="nav-link">Community</a></li>
+          <li><a href="streamers.html" class="nav-link">Streamers</a></li>
+          <li><a href="leaderboards.html" class="nav-link">Leaderboards</a></li>
+        </ul>
+      </nav>
+      <div class="navbar-actions">
+        <a href="login.html" class="btn btn-primary btn-lg">Login</a>
+        <button class="nav-toggle" aria-label="Menu toggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <!-- Hero Section -->
+  <section class="hero">
+    <canvas id="particle-canvas" class="hero-canvas"></canvas>
+    <div class="hero-content scroll-reveal">
+      <h1 class="hero-title neon-text-blue">Welcome to NIT Nation</h1>
+      <p class="hero-sub">Enter the ultimate gaming hub where rivalries blaze, streams burst, and champions are forged. Join the community, dominate tournaments, and experience a futuristic arena.</p>
+      <div class="cta-group">
+        <a href="login.html" class="btn btn-primary btn-lg">Join Community</a>
+        <a href="#stats" class="btn btn-ghost btn-lg">Explore Stats</a>
+      </div>
+    </div>
+  </section>
+  <!-- ... rest of the page (games carousel, stats, footer) ... -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initParticleField('particle-canvas');
+      initCountdown('2026-09-15T20:00:00+05:30', 'gpl-countdown');
+      const intro = document.getElementById('intro-screen');
+      if (intro) {
+        setTimeout(() => {
+          const img = intro.querySelector('img');
+          if (img) img.src = '/intro_placeholder2_1784187470972.jpg';
+        }, 5000);
+        setTimeout(() => {
+          intro.style.transition = 'opacity 1s';
+          intro.style.opacity = '0';
+          setTimeout(() => intro.remove(), 1000);
+        }, 8000);
+      }
+    });
+  </script>
+</body>
+</html>
+*** END FILE: public/index.html ***
+
+*** BEGIN FILE: public/admin.html ***
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – NIT Nation</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.2/axios.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon">N</div>
+        <div class="logo-text"><span>N</span>IT Nation</div>
+      </a>
+      <nav>
+        <ul class="navbar-nav">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="admin.html" class="nav-link active">Admin</a></li>
+        </ul>
+      </nav>
+      <div class="navbar-actions"><a href="login.html" class="btn btn-primary btn-lg">Logout</a></div>
+    </div>
+  </header>
+  <section class="section" id="admin-dashboard">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <h2 class="section-title neon-text-blue">Admin Dashboard</h2>
+        <p class="section-subtitle">Manage users, games, tournaments, and community content.</p>
+      </div>
+      <!-- Users table -->
+      <section class="admin-section scroll-reveal" id="user-management">
+        <h3 class="section-title neon-text-purple">User Management</h3>
+        <table class="glass-table" id="users-table"><thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead><tbody></tbody></table>
+      </section>
+      <!-- Games table -->
+      <section class="admin-section scroll-reveal" id="game-management">
+        <h3 class="section-title neon-text-purple">Game Management</h3>
+        <table class="glass-table" id="games-table"><thead><tr><th>ID</th><th>Name</th><th>Genre</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table>
+      </section>
+      <!-- Creators Management -->
+      <section class="admin-section scroll-reveal" id="creators-management">
+        <h3 class="section-title neon-text-purple">Creators Management</h3>
+        <form class="glass-card p-32" id="creators-form">
+          <div class="form-group"><label for="company-name" class="form-label">Company Name</label><input type="text" id="company-name" name="companyName" class="form-input" /></div>
+          <div class="form-group"><label for="company-desc" class="form-label">Description</label><textarea id="company-desc" name="description" class="form-input" rows="4"></textarea></div>
+          <h4 class="mt-24 neon-text-blue">Owners</h4>
+          <table class="glass-table" id="owners-table"><thead><tr><th>Name</th><th>Role</th><th>Actions</th></tr></thead><tbody></tbody></table>
+          <div class="mt-24 text-center"><button type="button" class="btn btn-primary btn-sm" id="add-owner">Add Owner</button></div>
+          <div class="mt-32 text-center"><button type="submit" class="btn btn-primary btn-lg">Save Changes</button></div>
+        </form>
+      </section>
+    </div>
+  </section>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const [usersRes, gamesRes, reportsRes, statsRes] = await Promise.all([
+          axios.get('api/users.json'),
+          axios.get('api/games.json'),
+          axios.get('api/reports.json'),
+          axios.get('api/stats.json')
+        ]);
+        populateTable('users-table', usersRes.data);
+        populateTable('games-table', gamesRes.data);
+        populateTable('reports-table', reportsRes.data);
+        document.getElementById('total-members').textContent = statsRes.data.members;
+        document.getElementById('live-players').textContent = statsRes.data.livePlayers;
+        document.getElementById('active-tournaments').textContent = statsRes.data.activeTournaments;
+        // Load creators for the form
+        const creatorsRes = await axios.get('api/creators.json');
+        const data = creatorsRes.data[0];
+        document.getElementById('company-name').value = data.companyName;
+        document.getElementById('company-desc').value = data.description;
+        const ownersTbody = document.querySelector('#owners-table tbody');
+        ownersTbody.innerHTML = '';
+        data.owners.forEach(o => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${o.name}</td><td>${o.role}</td><td><button class='btn btn-primary btn-sm'>Edit</button> <button class='btn btn-danger btn-sm'>Delete</button></td>`;
+          ownersTbody.appendChild(tr);
+        });
+      } catch (e) { console.error('Failed to load admin data', e); }
+    });
+  </script>
+</body>
+</html>
+*** END FILE: public/admin.html ***
+
+*** BEGIN FILE: public/styles/main.css ***
+/* Core design system – dark theme, glassmorphism, neon accents */
+:root {
+  --bg-dark: #0a0a0a;
+  --glass-bg: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.12);
+  --neon-blue-glow: rgba(0,210,255,0.6);
+  --neon-purple-glow: rgba(180,0,255,0.5);
+  --text-primary: #e0e0e0;
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --border-radius-lg: 12px;
+  --transition-normal: 0.3s ease;
+}
+body {margin:0;background:var(--bg-dark);color:var(--text-primary);font-family:var(--font-body);}
+/* Glass card style */
+.glass-card {background:var(--glass-bg);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--border-radius-lg);padding:1.5rem;}
+/* Neon text utilities */
+.neon-text-blue {color:#00d4ff; text-shadow:0 0 8px var(--neon-blue-glow),0 0 20px var(--neon-blue-glow);}
+.neon-text-purple {color:#b400ff; text-shadow:0 0 8px var(--neon-purple-glow),0 0 20px var(--neon-purple-glow);}
+/* Buttons */
+.btn {display:inline-block;padding:0.6rem 1.2rem;border:none;border-radius:8px;cursor:pointer;transition:background var(--transition-normal);}
+.btn-primary {background:#00d4ff;color:#000;}
+.btn-primary:hover {background:#00b8e6;}
+.btn-ghost {background:transparent;border:1px solid var(--neon-blue-glow);color:var(--neon-blue-glow);}
+/* Navbar */
+.navbar {position:sticky;top:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);z-index:100;}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;padding:0.8rem 2rem;}
+.navbar-nav{display:flex;gap:1rem;list-style:none;}
+.nav-link{color:var(--text-primary);text-decoration:none;padding:0.4rem 0.8rem;}
+.nav-link.active{border-bottom:2px solid #00d4ff;}
+/* Hero */
+.hero{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-title{font-size:clamp(2.5rem,6vw,5rem);font-family:var(--font-heading);}
+.hero-sub{font-size:1.2rem;opacity:0.9;max-width:720px;margin:auto;}
+/* Utility classes */
+.scroll-reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease, transform 0.6s ease;}
+.scroll-reveal.visible{opacity:1;transform:none;}
+*** END FILE: public/styles/main.css ***
+
+*** BEGIN FILE: public/js/app.js ***
+// Simple placeholder utilities – replace with your own Three.js particle field, countdown, etc.
+function initParticleField(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  // Minimal Three.js scene – just a rotating cube for demo
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ canvas });
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+  const geometry = new THREE.BoxGeometry();
+  const material = new THREE.MeshStandardMaterial({ color: 0x00d4ff, metalness: 0.7, roughness: 0.2 });
+  const cube = new THREE.Mesh(geometry, material);
+  scene.add(cube);
+  const light = new THREE.PointLight(0xffffff, 1);
+  light.position.set(5,5,5);
+  scene.add(light);
+  camera.position.z = 3;
+  function animate(){
+    requestAnimationFrame(animate);
+    cube.rotation.x += 0.01;
+    cube.rotation.y += 0.01;
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+function initCountdown(targetIso, elementId) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  const target = new Date(targetIso);
+  function update(){
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) { el.textContent='0d 0h 0m 0s'; return; }
+    const d = Math.floor(diff/864e5);
+    const h = Math.floor((diff%864e5)/36e5);
+    const m = Math.floor((diff%36e5)/6e4);
+    const s = Math.floor((diff%6e4)/1e3);
+    el.textContent = `${d}d ${h}h ${m}m ${s}s`;
+    requestAnimationFrame(update);
+  }
+  update();
+}
+function populateTable(tableId, rows) {
+  const tbody = document.querySelector(`#${tableId} tbody`);
+  if (!tbody) return;
+  tbody.innerHTML='';
+  rows.forEach(row=>{
+    const tr=document.createElement('tr');
+    Object.values(row).forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+    const actions=document.createElement('td');
+    actions.innerHTML=`<button class='btn btn-primary btn-sm'>Edit</button> <button class='btn btn-danger btn-sm'>Delete</button>`;
+    tr.appendChild(actions);
+    tbody.appendChild(tr);
+  });
+}
+// Reveal scroll animations
+window.addEventListener('scroll',()=>{
+  document.querySelectorAll('.scroll-reveal').forEach(el=>{
+    const rect=el.getBoundingClientRect();
+    if(rect.top < window.innerHeight-100){el.classList.add('visible');}
+  });
+});
+*** END FILE: public/js/app.js ***
+
+*** BEGIN FILE: backend/server.js ***
+const express = require('express');
+const path = require('path');
+const cors = require('cors');
+const multer = require('multer');
+const nodemailer = require('nodemailer');
+const fs = require('fs');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+// Serve static front‑end files from the root of the repo (Vercel will serve /public automatically)
+app.use(express.static(path.join(__dirname, '..')));
+
+// Multer config for ID‑proof uploads
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    const uploadPath = path.join(__dirname, 'uploads');
+    fs.mkdirSync(uploadPath, { recursive: true });
+    cb(null, uploadPath);
+  },
+  filename: (req, file, cb) => {
+    const unique = Date.now() + '-' + file.originalname;
+    cb(null, unique);
+  }
+});
+const upload = multer({ storage, limits: { fileSize: 5 * 1024 * 1024 } });
+
+// Simple static JSON API
+const apiFolder = path.join(__dirname, '..', 'api');
+app.get('/api/:resource', (req, res) => {
+  const { resource } = req.params;
+  const filePath = path.join(apiFolder, `${resource}.json`);
+  res.sendFile(filePath, err => {
+    if (err) res.status(404).json({ error: 'Resource not found' });
+  });
+});
+
+// Registration endpoint – handles form data & ID proof upload
+app.post('/api/register', upload.single('idProof'), (req, res) => {
+  const { name, discord, age, dob, email } = req.body;
+  const file = req.file;
+  if (!name || !discord || !age || !dob || !email || !file) {
+    return res.status(400).json({ error: 'All fields are required' });
+  }
+  const submissionsPath = path.join(apiFolder, 'submissions.json');
+  const entry = { id: Date.now(), name, discord, age: Number(age), dob, email, idProofPath: path.relative(__dirname, file.path) };
+  let submissions = [];
+  if (fs.existsSync(submissionsPath)) {
+    try { submissions = JSON.parse(fs.readFileSync(submissionsPath, 'utf-8')); } catch (_) {}
+  }
+  submissions.push(entry);
+  fs.writeFileSync(submissionsPath, JSON.stringify(submissions, null, 2));
+
+  // Email with Discord invite (placeholder)
+  const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || 'smtp.example.com',
+    port: parseInt(process.env.SMTP_PORT) || 587,
+    secure: false,
+    auth: { user: process.env.SMTP_USER || 'user@example.com', pass: process.env.SMTP_PASS || 'password' }
+  });
+  const mailOptions = {
+    from: '"NIT Nation" <no-reply@nitnation.com>',
+    to: email,
+    subject: 'Welcome to NIT Nation – Discord Invite',
+    text: `Hi ${name},\n\nThank you for registering. Here is your exclusive Discord invite link:\nhttps://discord.gg/your-invite-code\n\nPlease keep this link confidential.\n\nBest regards,\nNIT Nation Team`,
+    attachments: [{ filename: file.originalname, path: file.path }]
+  };
+  transporter.sendMail(mailOptions, (err, info) => {
+    if (err) console.error('Email error:', err);
+    else console.log('Email sent:', info?.response);
+  });
+  res.json({ success: true, message: 'Registration received' });
+});
+
+// Create admin credentials endpoint
+app.post('/api/create-admin', express.json(), (req, res) => {
+  const { adminId, adminPw } = req.body;
+  if (!adminId || !adminPw) return res.status(400).json({ error: 'Missing adminId or adminPw' });
+  const credsPath = path.join(apiFolder, 'admin_credentials.json');
+  const creds = [{ adminId, adminPw }]; // overwrite for simplicity
+  fs.writeFileSync(credsPath, JSON.stringify(creds, null, 2));
+  res.json({ success: true, message: 'Admin credentials saved' });
+});
+
+// Admin login verification endpoint
+app.post('/api/admin/login', express.json(), (req, res) => {
+  const { adminId, adminPw } = req.body;
+  const credsPath = path.join(apiFolder, 'admin_credentials.json');
+  if (!fs.existsSync(credsPath)) return res.status(401).json({ error: 'No admin credentials set' });
+  const creds = JSON.parse(fs.readFileSync(credsPath, 'utf-8'));
+  const match = creds.find(c => c.adminId === adminId && c.adminPw === adminPw);
+  if (match) return res.json({ success: true });
+  return res.status(401).json({ error: 'Invalid credentials' });
+});
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`Nit Nation mock backend running on port ${PORT}`);
+});
+*** END FILE: backend/server.js ***
+
+*** BEGIN FILE: api/users.json ***
+[]
+*** END FILE: api/users.json ***
+
+*** BEGIN FILE: api/games.json ***
+[]
+*** END FILE: api/games.json ***
+
+*** BEGIN FILE: api/tournaments.json ***
+[]
+*** END FILE: api/tournaments.json ***
+
+*** BEGIN FILE: api/reports.json ***
+[]
+*** END FILE: api/reports.json ***
+
+*** BEGIN FILE: api/stats.json ***
+{ "members": 0, "livePlayers": 0, "activeTournaments": 0 }
+*** END FILE: api/stats.json ***
+
+*** BEGIN FILE: api/submissions.json ***
+[]
+*** END FILE: api/submissions.json ***
+
+*** BEGIN FILE: api/admin_credentials.json ***
+[]
+*** END FILE: api/admin_credentials.json ***
+
+*** BEGIN FILE: accessor/index.html ***
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Accessor – Create Admin Credentials</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="login-screen" class="center-screen">
+    <h2>Accessor Login</h2>
+    <form id="login-form">
+      <div class="form-group"><label for="accessor-id">ID</label><input type="text" id="accessor-id" required /></div>
+      <div class="form-group"><label for="accessor-pw">Password</label><input type="password" id="accessor-pw" required /></div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+    <p id="login-error" class="error-msg" style="display:none;">Invalid credentials.</p>
+  </section>
+  <section id="create-admin" class="center-screen" style="display:none;">
+    <h2>Create Admin Account</h2>
+    <form id="admin-create-form">
+      <div class="form-group"><label for="admin-id">Admin ID</label><input type="text" id="admin-id" name="adminId" required /></div>
+      <div class="form-group"><label for="admin-pw">Password</label><input type="password" id="admin-pw" name="adminPw" required /></div>
+      <button type="submit" class="btn">Create Admin</button>
+    </form>
+    <p id="create-msg" class="msg" style="display:none;"></p>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>
+*** END FILE: accessor/index.html ***
+
+*** BEGIN FILE: accessor/styles.css ***
+body {margin:0;font-family:'Inter',sans-serif;background:#111;color:#eee;display:flex;align-items:center;justify-content:center;height:100vh;}
+.center-screen {background:rgba(0,0,0,0.7);padding:2rem 3rem;border-radius:12px;text-align:center;}
+.form-group {margin-bottom:1rem;text-align:left;}
+label {display:block;margin-bottom:.3rem;}
+input {width:100%;padding:.5rem;border:1px solid #555;background:#222;color:#eee;border-radius:4px;}
+.btn {padding:.6rem 1.2rem;background:#0d6efd;color:#fff;border:none;border-radius:4px;cursor:pointer;}
+.btn:hover {background:#0b5ed7;}
+.error-msg {color:#f55;}
+.msg {margin-top:1rem;}
+*** END FILE: accessor/styles.css ***
+
+*** BEGIN FILE: accessor/app.js ***
+document.addEventListener('DOMContentLoaded', () => {
+  const loginForm = document.getElementById('login-form');
+  const loginScreen = document.getElementById('login-screen');
+  const createScreen = document.getElementById('create-admin');
+  const loginError = document.getElementById('login-error');
+
+  const HARD_ID = 'Aman Saxena';
+  const HARD_PW = 'Aman146@samsung';
+
+  loginForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const id = document.getElementById('accessor-id').value.trim();
+    const pw = document.getElementById('accessor-pw').value;
+    if (id === HARD_ID && pw === HARD_PW) {
+      loginScreen.style.display = 'none';
+      createScreen.style.display = 'block';
+    } else {
+      loginError.style.display = 'block';
+    }
+  });
+
+  const adminForm = document.getElementById('admin-create-form');
+  const createMsg = document.getElementById('create-msg');
+
+  adminForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const adminId = document.getElementById('admin-id').value.trim();
+    const adminPw = document.getElementById('admin-pw').value;
+    try {
+      const res = await fetch('/api/create-admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ adminId, adminPw })
+      });
+      const data = await res.json();
+      if (data.success) {
+        createMsg.textContent = data.message || 'Admin created.';
+        createMsg.style.color = 'lightgreen';
+      } else {
+        createMsg.textContent = data.error || 'Failed to create admin.';
+        createMsg.style.color = 'salmon';
+      }
+    } catch (err) {
+      console.error(err);
+      createMsg.textContent = 'Network error.';
+      createMsg.style.color = 'salmon';
+    }
+    createMsg.style.display = 'block';
+  });
+});
+*** END FILE: accessor/app.js ***
+
+*** BEGIN FILE: vercel.json ***
+{
+  "rewrites": [
+    { "source": "/", "destination": "/public/index.html" },
+    { "source": "/(.*)", "destination": "/public/$1" },
+    { "source": "/api/(.*)", "destination": "/api/$1.js" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    }
+  ]
+}
+*** END FILE: vercel.json ***
+
+*** BEGIN FILE: package.json ***
+{
+  "name": "nit-nation-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "dev": "vercel dev" },
+  "dependencies": { "multer": "^1.4.5-lts.1", "nodemailer": "^6.9.9" }
+}
+*** END FILE: package.json ***
